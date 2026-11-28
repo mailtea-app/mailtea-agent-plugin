@@ -8,7 +8,7 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
-- The plugin and skill icons are PNG files now; the SVG mark is gone. The Codex, Cursor and Grok manifests point at `assets/mailtea-logo-512.png`, and each skill carries `assets/mailtea-mark.png`. The SDK samples in the email skill pass the placeholder `"YOUR_API_KEY"` instead of reading `MAILTEA_API_KEY` from the environment. Both changes meet the Claude plugin directory's rules for publishers that are not Verified.
+- The plugin and skill icons are PNG files now; the SVG mark is gone. The Codex, Cursor and Grok manifests use the same PNG logo as the Claude manifest, and each skill carries a PNG mark. The SDK samples in the email skill pass the placeholder `"YOUR_API_KEY"` instead of reading `MAILTEA_API_KEY` from the environment. Both changes meet the Claude plugin directory's rules for publishers that are not Verified.
 - The package no longer ships `scripts/check-manifests.mjs`. The check that keeps every manifest in agreement and free of credentials now runs from the Mailtea monorepo, so this repository holds manifests, skills and assets only. Nothing changes for an installed plugin.
 
 - The email skill tells an agent that checks a domain to read `domain.get` and relay each record's `next_step` to the user, to go by the domain's own `status` instead of waiting for every record to read `verified` (the receiving MX, tracking and DMARC records are optional, and DMARC reads `recommended` until one is published), and never to replace an existing DMARC record with the starting value. The hosted MCP server's domain tools return `found_value` and `next_step` on each record as soon as the API deploys.
@@ -60,7 +60,7 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 - The Claude manifest (`.claude-plugin/plugin.json`) adds
   `displayName: "Mailtea"`, so plugin directories show "Mailtea" instead of
   the lowercase package name.
-- The plugin icon is fixed. The `assets/mailtea-logo-*.png` files were
+- The plugin icon is fixed. The logo images were
   grayscale plus alpha, a valid but unusual PNG encoding, and the Claude plugin
   directory showed a generic glyph instead of the logo. They are now standard
   8-bit RGBA with the same pixels. `scripts/check-manifests.mjs` checks that
@@ -88,7 +88,7 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
   changes the public website or looks up public DNS is marked open world.
   The hosted server carries them as soon as the API deploys.
 - The Claude Code manifest (`.claude-plugin/plugin.json`) adds an `icon`
-  (`assets/mailtea-logo-512.png`, 512 by 512) and a `privacyPolicyUrl`
+  (the 512 by 512 logo) and a `privacyPolicyUrl`
   (`https://mailtea.app/privacy-policy`) for the plugin directory. The
   existing `logo` field stays for the clients that read it.
 - The README lists more clients, each pointing at the same hosted server:
