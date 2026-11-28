@@ -8,6 +8,7 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
+- The plugin and skill icons are PNG files now; the SVG mark is gone. The Codex, Cursor and Grok manifests point at `assets/mailtea-logo-512.png`, and each skill carries `assets/mailtea-mark.png`. The SDK samples in the email skill pass the placeholder `"YOUR_API_KEY"` instead of reading `MAILTEA_API_KEY` from the environment. Both changes meet the Claude plugin directory's rules for publishers that are not Verified.
 - The package no longer ships `scripts/check-manifests.mjs`. The check that keeps every manifest in agreement and free of credentials now runs from the Mailtea monorepo, so this repository holds manifests, skills and assets only. Nothing changes for an installed plugin.
 
 - The email skill tells an agent that checks a domain to read `domain.get` and relay each record's `next_step` to the user, to go by the domain's own `status` instead of waiting for every record to read `verified` (the receiving MX, tracking and DMARC records are optional, and DMARC reads `recommended` until one is published), and never to replace an existing DMARC record with the starting value. The hosted MCP server's domain tools return `found_value` and `next_step` on each record as soon as the API deploys.

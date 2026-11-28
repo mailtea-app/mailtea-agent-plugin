@@ -41,8 +41,8 @@
     ],
     "brandColor": "#2158ff",
     "brandColorDark": "#8CB4FF",
-    "composerIcon": "./assets/mailtea-mark.svg",
-    "logo": "./assets/mailtea-mark.svg",
+    "composerIcon": "./assets/mailtea-logo-512.png",
+    "logo": "./assets/mailtea-logo-512.png",
     "screenshots": [
       "./assets/get-started.png",
       "./assets/included-skills.png"
