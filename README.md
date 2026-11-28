@@ -240,7 +240,6 @@ mailtea-agent-plugin/            # this package, and the plugin root
 ├── gemini-extension.json        # Gemini CLI extension manifest
 ├── server.json                  # MCP Registry entry (app.mailtea/mailtea)
 ├── GEMINI.md                    # Gemini CLI context file
-├── scripts/check-manifests.mjs  # keeps every manifest in agreement
 ├── CHANGELOG.md
 ├── README.md
 └── LICENSE
@@ -248,8 +247,8 @@ mailtea-agent-plugin/            # this package, and the plugin root
 
 Every manifest names the same plugin at the same version with the same
 description, points at `skills/` and the same MCP endpoint, and carries no
-credentials. `node scripts/check-manifests.mjs` enforces that; the monorepo
-runs it as `pnpm check:agent-plugin`.
+credentials. The Mailtea monorepo enforces that on every change with
+`pnpm check:agent-plugin`.
 
 ## Self-hosting and stdio
 
@@ -271,8 +270,7 @@ claude mcp add mailtea -e MAILTEA_API_TOKEN=mt_pat_xxx -- npx -y mailtea-mcp
 
 Create a personal access token in **Settings → API keys**, or with
 `POST /v1/api-keys`. Never commit one: Agent Plugins forbids credentials in
-package files, and `scripts/check-manifests.mjs` fails the build if one appears
-in an MCP header.
+package files, and the Mailtea build fails if one appears in an MCP header.
 
 ## Versioning
 

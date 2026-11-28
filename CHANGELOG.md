@@ -8,6 +8,10 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
+- The package no longer ships `scripts/check-manifests.mjs`. The check that keeps every manifest in agreement and free of credentials now runs from the Mailtea monorepo, so this repository holds manifests, skills and assets only. Nothing changes for an installed plugin.
+
+- The email skill tells an agent that checks a domain to read `domain.get` and relay each record's `next_step` to the user, to go by the domain's own `status` instead of waiting for every record to read `verified` (the receiving MX, tracking and DMARC records are optional, and DMARC reads `recommended` until one is published), and never to replace an existing DMARC record with the starting value. The hosted MCP server's domain tools return `found_value` and `next_step` on each record as soon as the API deploys.
+
 - The hosted MCP server gives an email a dark theme: `set_styles` in `issue.apply_ops` takes `darkMode` (`on` derives six dark colours from the light ones, `off` removes them) and the six `dark*` colour tokens, and `edit_block` takes `darkSrc` on `image` and `logo` and `darkBackground` / `darkColor` on `section` and `button`. The email design skill has a Dark mode section.
 
 - The OpenAI directory listing is now in the Communication category instead of Productivity, and its long description opens with what Mailtea is for: sending transactional email and newsletters from a conversation. The directory review could not confirm the old category.
