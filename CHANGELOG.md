@@ -8,6 +8,8 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
+## 0.11.0 (2026-11-28)
+
 - The plugin and skill icons are PNG files now; the SVG mark is gone. The Codex, Cursor and Grok manifests use the same PNG logo as the Claude manifest, and each skill carries a PNG mark. The SDK samples in the email skill pass the placeholder `"YOUR_API_KEY"` instead of reading `MAILTEA_API_KEY` from the environment. Both changes meet the Claude plugin directory's rules for publishers that are not Verified.
 - The package no longer ships `scripts/check-manifests.mjs`. The check that keeps every manifest in agreement and free of credentials now runs from the Mailtea monorepo, so this repository holds manifests, skills and assets only. Nothing changes for an installed plugin.
 

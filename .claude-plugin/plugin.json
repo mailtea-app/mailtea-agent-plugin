@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "mailtea",
   "displayName": "Mailtea",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Send email and newsletters with Mailtea over MCP, plus skills for email and website design.",
   "icon": "./assets/mailtea-logo-512.png",
   "privacyPolicyUrl": "https://mailtea.app/privacy-policy",
