@@ -8,6 +8,9 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
+- The email skill says that when the hosted MCP server's `segment.delete` is refused with `segment_in_use`, the posts in the way are named only when the key can read posts; any other key is told how many there are. Available as soon as the API deploys; no plugin change is needed.
+- The email skill says that the hosted MCP server's `topic.delete` refuses a public topic that a draft, scheduled or sending post carries, and `topic.update` refuses to change such a topic's visibility or default subscription (`topic_in_use`, naming the posts). Remove the topic from those posts in Mailtea Studio, or wait until they are sent. A private topic is never refused. Before this, deleting or editing such a topic could send those posts to people who unsubscribed from it or never opted in. Available as soon as the API deploys; no plugin change is needed.
+
 ## 0.11.0 (2026-11-28)
 
 - The plugin and skill icons are PNG files now; the SVG mark is gone. The Codex, Cursor and Grok manifests use the same PNG logo as the Claude manifest, and each skill carries a PNG mark. The SDK samples in the email skill pass the placeholder `"YOUR_API_KEY"` instead of reading `MAILTEA_API_KEY` from the environment. Both changes meet the Claude plugin directory's rules for publishers that are not Verified.
