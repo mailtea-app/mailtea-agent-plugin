@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mailtea": {
+      "url": "https://api.mailtea.app/mcp"
+    }
+  }
+}

@@ -8,6 +8,11 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
+## 0.12.0 (2026-12-15)
+
+- The package installs in Google Antigravity. It carries an Antigravity manifest (name, logo, three suggested prompts) and an `mcp_config.json` for the hosted MCP server. Before this, Antigravity loaded the skills but connected no server.
+- The email design skill is shorter: the rules, starter skeleton and recipes for hand-written HTML moved to `references/hand-written-html.md`, which the skill tells the agent to read before it writes HTML. Antigravity loads only the first 24,000 bytes of a skill, so the end of the old file never reached it.
+
 ## 0.11.2 (2026-12-15)
 
 - The three skills no longer carry their own icon file. The plugin icon is unchanged. The Claude plugin directory refuses images that its live version of the plugin does not have. Nothing else changes for an installed plugin.

@@ -82,6 +82,7 @@ code. You sign in through your browser.
 | **VS Code / GitHub Copilot** | Command Palette → **MCP: Browse servers**, or `npx plugins add mailtea-app/mailtea-agent-plugin -t vscode` |
 | **Kiro** | MCP settings → add server, or `npx plugins add mailtea-app/mailtea-agent-plugin -t kiro` |
 | **Grok Build** | `/marketplace`, add `mailtea-app/mailtea-agent-plugin`, then install `mailtea` |
+| **Antigravity** | `agy plugin install https://github.com/mailtea-app/mailtea-agent-plugin` |
 | **Gemini CLI** | `gemini extensions install https://github.com/mailtea-app/mailtea-agent-plugin` |
 | **OpenCode** | Add the MCP server `https://api.mailtea.app/mcp` (type `remote`) in `opencode.json`, then run `opencode mcp auth mailtea` |
 | **GitHub Copilot CLI** | `copilot mcp add mailtea https://api.mailtea.app/mcp`, then connect from an interactive session |
@@ -237,6 +238,8 @@ mailtea-agent-plugin/            # this package, and the plugin root
 ├── .cursor-plugin/              # Cursor manifest + repository marketplace
 ├── .grok-plugin/                # Grok Build manifest + repository marketplace
 ├── .agents/plugins/marketplace.json  # Codex repository marketplace
+├── .antigravity-plugin/         # Google Antigravity manifest
+├── mcp_config.json              # Google Antigravity MCP config
 ├── gemini-extension.json        # Gemini CLI extension manifest
 ├── server.json                  # MCP Registry entry (app.mailtea/mailtea)
 ├── GEMINI.md                    # Gemini CLI context file

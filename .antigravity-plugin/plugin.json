@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mailtea",
+  "displayName": "Mailtea",
+  "version": "0.12.0",
+  "description": "Send email and newsletters with Mailtea over MCP, plus skills for email and website design.",
+  "logo": "assets/mailtea-logo-512.png",
+  "suggestedPrompts": [
+    "Help me send my first email with Mailtea. Check my setup and guide me through anything missing.",
+    "Draft a welcome email for my publication with a clear subject and one call to action. Do not send it yet.",
+    "Check my recent Mailtea emails and explain any failed deliveries."
+  ],
+  "author": {
+    "name": "Mailtea",
+    "email": "support@mailtea.app",
+    "url": "https://mailtea.app"
+  },
+  "homepage": "https://mailtea.app",
+  "repository": "https://github.com/mailtea-app/mailtea-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mailtea",
+    "email",
+    "newsletter",
+    "mcp",
+    "agent-skills",
+    "transactional-email",
+    "agent-plugins"
+  ]
+}
