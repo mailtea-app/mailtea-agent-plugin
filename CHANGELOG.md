@@ -8,6 +8,10 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
+## 0.11.2 (2026-12-15)
+
+- The three skills no longer carry their own icon file. The plugin icon is unchanged. The Claude plugin directory refuses images that its live version of the plugin does not have. Nothing else changes for an installed plugin.
+
 ## 0.11.1 (2026-12-15)
 
 - The README and the email skill no longer describe adding a second, local Mailtea server. The plugin declares one server, the hosted one at `https://api.mailtea.app/mcp`, and its text now names only that one. This meets the Claude plugin directory's rule on servers a plugin does not declare. Nothing changes for an installed plugin.

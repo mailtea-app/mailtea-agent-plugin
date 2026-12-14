@@ -1,7 +1,7 @@
 {
   "name": "mailtea",
   "displayName": "Mailtea",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "description": "Send email and newsletters with Mailtea over MCP, plus skills for email and website design.",
   "logo": "assets/mailtea-logo-512.png",
   "author": {
