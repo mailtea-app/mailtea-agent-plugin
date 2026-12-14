@@ -250,27 +250,12 @@ description, points at `skills/` and the same MCP endpoint, and carries no
 credentials. The Mailtea monorepo enforces that on every change with
 `pnpm check:agent-plugin`.
 
-## Self-hosting and stdio
+## Credentials
 
 The hosted server at `https://api.mailtea.app/mcp` signs in through your
-client's browser flow and stores no credentials in this package. For a
-self-hosted API or local development, run the MCP server over stdio instead and
-let your client inject the token:
-
-```bash
-# Claude Code example
-claude mcp add mailtea -e MAILTEA_API_TOKEN=mt_pat_xxx -- npx -y mailtea-mcp
-```
-
-| Variable | Required | Purpose |
-|----------|:--------:|---------|
-| `MAILTEA_API_TOKEN` | yes | PAT (`mt_pat_…`) or session token |
-| `MAILTEA_PUBLICATION_ID` | no | Default publication scope |
-| `MAILTEA_API_BASE_URL` | no | Defaults to Mailtea cloud; use `http://localhost:7787` for a local API |
-
-Create a personal access token in **Settings → API keys**, or with
-`POST /v1/api-keys`. Never commit one: Agent Plugins forbids credentials in
-package files, and the Mailtea build fails if one appears in an MCP header.
+client's browser flow and stores no credentials in this package. Never commit a
+token: Agent Plugins forbids credentials in package files, and the Mailtea build
+fails if one appears in an MCP header.
 
 ## Versioning
 
@@ -279,7 +264,7 @@ There is no npm or PyPI package. The plugin **is** this repository, so a
 how you pin one. `main` always holds the latest:
 
 ```bash
-git clone --branch v0.11.0 --depth 1 https://github.com/mailtea-app/mailtea-agent-plugin.git
+git clone --branch v0.11.1 --depth 1 https://github.com/mailtea-app/mailtea-agent-plugin.git
 ```
 
 Every manifest's `version` matches the tag, and each release's notes come from
@@ -299,7 +284,6 @@ those, then run `pnpm sync:agent-plugin-skills`.
 ## Related
 
 - Spec: [agent-plugins.org](https://agent-plugins.org/) · [Build a plugin](https://agent-plugins.org/plugin-authors)
-- MCP package: [`mailtea-mcp`](https://www.npmjs.com/package/mailtea-mcp)
 - Skills-only mirror: [mailtea-agent-skills](https://github.com/mailtea-app/mailtea-agent-skills)
 - Docs: [Agent Plugin](https://docs.mailtea.app/docs/documentation/agent-plugin)
 

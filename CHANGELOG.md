@@ -8,6 +8,10 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 ## Unreleased
 
+## 0.11.1 (2026-12-15)
+
+- The README and the email skill no longer describe adding a second, local Mailtea server. The plugin declares one server, the hosted one at `https://api.mailtea.app/mcp`, and its text now names only that one. This meets the Claude plugin directory's rule on servers a plugin does not declare. Nothing changes for an installed plugin.
+- The Claude manifest's `supportUrl` is the contact page, https://mailtea.app/contact, because the field takes an `https://` address.
 - The email skill says that when the hosted MCP server's `segment.delete` is refused with `segment_in_use`, the posts in the way are named only when the key can read posts; any other key is told how many there are. Available as soon as the API deploys; no plugin change is needed.
 - The email skill says that the hosted MCP server's `topic.delete` refuses a public topic that a draft, scheduled or sending post carries, and `topic.update` refuses to change such a topic's visibility or default subscription (`topic_in_use`, naming the posts). Remove the topic from those posts in Mailtea Studio, or wait until they are sent. A private topic is never refused. Before this, deleting or editing such a topic could send those posts to people who unsubscribed from it or never opted in. Available as soon as the API deploys; no plugin change is needed.
 
@@ -228,8 +232,7 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
   two.
 - Switched the portable `mcp.json` to the hosted Streamable HTTP endpoint at
   `https://api.mailtea.app/mcp`, which signs in through the client's browser
-  flow. The stdio `npx -y mailtea-mcp` transport stays documented for
-  self-hosting and local development.
+  flow.
 - Made the three skills client-neutral and added a per-client reconnect table,
   so the same text is correct in Codex, Claude Code, Cursor, VS Code, Kiro, and
   Grok Build.
@@ -246,18 +249,16 @@ there is no npm or PyPI package — so `v<version>` here is what a client pins.
 
 - Added a Codex plugin at `plugins/mailtea/` with a native manifest, official Mailtea icon, three bundled skills, and hosted OAuth MCP at `https://api.mailtea.app/mcp`.
 - Added a repository marketplace at `.agents/plugins/marketplace.json` for installation with `codex plugin marketplace add mailtea-app/mailtea-agent-plugin` and `codex plugin add mailtea@mailtea`.
-- Kept the portable Agent Plugins manifest and stdio configuration available for other clients and self-hosted installations.
+- Kept the portable Agent Plugins manifest available for other clients.
 - Added Codex setup and email workflow guidance.
 
 ## 0.1.0 (2026-08-07)
 
 - Added: the first portable [Agent Plugins](https://agent-plugins.org/) 1.0.0
   package for Mailtea. One directory a compatible client loads to get the
-  Mailtea MCP server (`plugin.json` + `mcp.json`, stdio via `npx -y mailtea-mcp`)
+  Mailtea MCP server (`plugin.json` + `mcp.json`)
   and three skills: `mailtea` (send, schedule, manage email and newsletters),
   `mailtea-email-design` (the structured ops path, the email-safe HTML contract,
   and the render/QA loop), and `mailtea-site-design` (pages, presets, theme,
   draft → publish for the publication website).
-- Auth stays client-managed. `mcp.json` carries no credentials by design; the
-  client injects `MAILTEA_API_TOKEN` (and optionally `MAILTEA_PUBLICATION_ID` /
-  `MAILTEA_API_BASE_URL`) into the MCP process.
+- Auth stays client-managed. `mcp.json` carries no credentials by design.
